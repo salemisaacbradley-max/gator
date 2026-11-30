@@ -71,14 +71,3 @@ func handlerUsers(s *state, cmd command) error {
 	return nil
 }
 
-func handlerAgg(s *state, cmd command) error {
-	data, err := MethodGet("https://www.wagslane.dev/index.xml")
-	if err != nil {
-		return fmt.Errorf("Error Getting for Aggregator: %w", err)
-	}
-	feed, err := cmd.FetchFeed(data)
-	if err != nil {
-		return fmt.Errorf("Error Fetching Feed: %w", err)
-	}
-	fmt.Printf(feed)
-}

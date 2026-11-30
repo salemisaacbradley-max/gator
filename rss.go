@@ -4,7 +4,9 @@ import ("fmt"
 		"context"
 		"net/http"
 		"io"
-		"html")
+		"html"
+		"time"
+		"encoding/xml")
 
 type RSSFeed struct {
 	Channel struct {
@@ -29,13 +31,13 @@ func FetchFeed(ctx context.Context, feedURL string) (*RSSFeed, error) {
 	}
 	request.Header.Set("User-Agent", "gator")
 	client := &http.Client{Timeout: 10 * time.Second}
-	resp, err := http.Client.Do(requestPntr)
+	resp, err := client.Do(request)
 	if err != nil {
 		return nil, fmt.Errorf("Error with Doing: %w", err)
 	}
 	defer resp.Body.Close()
 	
-	bite, err := io.readAll(resp.Body)
+	bite, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return nil, fmt.Errorf("Error Reading: %w", err)
 	}
@@ -44,18 +46,13 @@ func FetchFeed(ctx context.Context, feedURL string) (*RSSFeed, error) {
 	if err != nil {
 		return nil, fmt.Errorf("Error Unmarshalling: %w", err)
 	}
-	loopFeed := RSSFeed{}
-	for _, items := range newFeed.Channel {
-		chTitle := html.UnescapeString(items.Title)
-		chDes := html.UnescapeString(items.Des)
-		chItem := RSSItem{}
-		for _, item := range items {
-			title := html.UnescapeString(items.Title)
-			des := html.UnescapeString(items.Description)
-			chItem = RSSItem{title, newFeed.Channel.Link, des, newFeed.Channel.Pubdate}
-		}
-		loopFeed = RSSFeed{chTitle, , chDes, chItem}
+	newFeed.Channel.Title = html.UnescapeString(newFeed.Channel.Title)
+	newFeed.Channel.Description = html.UnescapeString(newFeed.Channel.Description)
+	for i := range newFeed.Channel.Item {
+		newFeed.Channel.Item[i].Title = html.UnescapeString(newFeed.Channel.Item[i].Title)
+		newFeed.Channel.Item[i].Description = html.UnescapeString(newFeed.Channel.Item[i].Description)
+		
 	}
-	return loopFeed, nil
+	return &newFeed, nil
 }
 
