@@ -31,6 +31,7 @@ func main () {
 	coms.register("reset", handlerReset)
 	coms.register("users", handlerUsers)
 	coms.register("agg", handlerAgg)
+	coms.register("addFeed", handlerAddFeed)
 	if len(os.Args) < 2 {
 		fmt.Println("Not enough arguments")
 		os.Exit(1)
