@@ -3,4 +3,6 @@ package main
 import (fmt
 		)
 
-func handlerAddFeed ()
+func handlerAddFeed (name string, url string) error {
+	
+}
