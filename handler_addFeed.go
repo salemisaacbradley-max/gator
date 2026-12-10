@@ -4,5 +4,7 @@ import (fmt
 		)
 
 func handlerAddFeed (name string, url string) error {
-	if name 
+	if err != nil {
+		return fmt.Errorf("Error Adding Feed: %w\n", err)
+	}
 }
