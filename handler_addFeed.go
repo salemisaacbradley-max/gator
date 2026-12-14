@@ -10,4 +10,7 @@ func handlerAddFeed (name string, url string) error {
 	}
 	fmt.Println(user.Name)
 	place, err := 
+	if err != nil {
+		return fmt.Errorf("Error Connecting Feed: %w\n", err)
+	}
 }
