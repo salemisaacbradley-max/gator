@@ -25,7 +25,7 @@ func handlerAddFeed (s *state, cmd command) error {
 		User_ID: user.id,
 	})
 	if err != nil {
-		fmt.Efforf("Error Creating Feed %w\n", err)
+		fmt.Errorf("Error Creating Feed %w\n", err)
 	}
 	fmt.Println(newFeed)
 	if err != nil {

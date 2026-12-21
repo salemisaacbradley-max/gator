@@ -8,7 +8,7 @@ SELECT *
 FROM feeds
 WHERE name = $1;
 
--- name: Reset :exec 
+-- name: ResetFeeds :exec 
 DELETE FROM feeds;
 
 -- name: GetFeeds :many
