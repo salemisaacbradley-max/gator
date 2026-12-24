@@ -19,7 +19,7 @@ func handlerAddFeed (s *state, cmd command) error {
 	newFeed, err :=  s.db.CreateFeed(context.Background(), database.CreateFeed {
 		ID: uuid.New(),
 		CreatedAt: time.Now(),
-		UpdatedAt: time.Now(), //Remove this comment
+		UpdatedAt: time.Now(), 
 		Name: cmd.Args[0],
 		URL: cmd.Args[1],
 		User_ID: user.id,
